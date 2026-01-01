@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import heroImage from "@/assets/hero-barber.jpg";
 import { Button } from "@/components/ui/button";
+import BookingModal from "@/components/BookingModal";
 
 const HeroScene = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -97,9 +98,9 @@ const HeroScene = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Button variant="hero" size="xl">
-                Book Your Session
-              </Button>
+              <BookingModal
+                trigger={<Button variant="hero" size="xl">Book Your Session</Button>}
+              />
             </motion.div>
           </motion.div>
 

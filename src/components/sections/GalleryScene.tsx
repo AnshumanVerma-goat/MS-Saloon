@@ -1,9 +1,10 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import serviceRazor from "@/assets/service-razor.jpg";
 import serviceCut from "@/assets/service-cut.jpg";
 import serviceBeard from "@/assets/service-beard.jpg";
 import heroImage from "@/assets/hero-barber.jpg";
+import GalleryLightbox from "@/components/GalleryLightbox";
 
 const galleryImages = [
   { src: serviceCut, alt: "Precision haircut" },
@@ -15,6 +16,7 @@ const galleryImages = [
 const GalleryScene = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -53,14 +55,18 @@ const GalleryScene = () => {
           className="flex gap-6 px-6 will-change-transform"
         >
           {galleryImages.map((image, index) => (
-            <GalleryCard 
-              key={index} 
-              image={image} 
-              index={index}
-              scrollYProgress={scrollYProgress}
-            />
+            <div key={index} className="cursor-pointer" onClick={() => setLightboxIndex(index)}>
+              <GalleryCard 
+                image={image} 
+                index={index}
+                scrollYProgress={scrollYProgress}
+              />
+            </div>
           ))}
         </motion.div>
+        {lightboxIndex !== null && (
+          <GalleryLightbox images={galleryImages} triggerIndex={lightboxIndex} />
+        )}
       </div>
     </section>
   );

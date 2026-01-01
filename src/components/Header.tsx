@@ -1,6 +1,36 @@
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import BookingModal from "@/components/BookingModal";
+
+const sections = ["services", "gallery", "about", "contact"];
 
 const Header = () => {
+  const [activeSection, setActiveSection] = useState<string>("");
+
+  useEffect(() => {
+    const handleScroll = () => {
+      let current = "";
+      for (const section of sections) {
+        const el = document.getElementById(section);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 80 && rect.bottom > 80) {
+            current = section;
+          }
+        }
+      }
+      setActiveSection(current);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
   return (
     <motion.header
       initial={{ opacity: 0, y: -20 }}
@@ -18,24 +48,28 @@ const Header = () => {
 
         {/* Navigation */}
         <nav className="hidden items-center gap-8 sm:flex">
-          {["Services", "Gallery", "About", "Contact"].map((item) => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              className="relative font-body text-xs uppercase tracking-[0.2em] text-cream-muted transition-colors duration-300 hover:text-cream after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
+          {sections.map((section) => (
+            <button
+              key={section}
+              type="button"
+              onClick={() => scrollToSection(section)}
+              className={`relative font-body text-xs uppercase tracking-[0.2em] transition-colors duration-300 after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full focus:outline-none ${activeSection === section ? "text-primary" : "text-cream-muted hover:text-cream"}`}
+              aria-current={activeSection === section ? "page" : undefined}
             >
-              {item}
-            </a>
+              {section.charAt(0).toUpperCase() + section.slice(1)}
+            </button>
           ))}
         </nav>
-
-        {/* CTA */}
-        <a
-          href="#book"
-          className="font-body text-xs uppercase tracking-[0.2em] text-primary transition-colors duration-300 hover:text-gold-light"
-        >
-          Book Now
-        </a>
+        <BookingModal
+          trigger={
+            <button
+              type="button"
+              className="font-body text-xs uppercase tracking-[0.2em] text-primary transition-colors duration-300 hover:text-gold-light focus:outline-none"
+            >
+              Book Now
+            </button>
+          }
+        />
       </div>
 
       {/* Backdrop blur on scroll - subtle gradient */}

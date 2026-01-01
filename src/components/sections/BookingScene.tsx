@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import BookingModal from "@/components/BookingModal";
 
 const BookingScene = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -56,9 +57,9 @@ const BookingScene = () => {
 
           {/* CTA */}
           <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <Button variant="hero" size="xl">
-              Book Appointment
-            </Button>
+            <BookingModal
+              trigger={<Button variant="hero" size="xl">Book Appointment</Button>}
+            />
             <Button variant="cinematic" size="xl">
               View Services
             </Button>
